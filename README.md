@@ -64,7 +64,7 @@ The server detects Ghostscript on startup without extra configuration. Check the
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/naufalfarr/local-file-compressor.git
 cd file_compressor
 pnpm install
 ```
