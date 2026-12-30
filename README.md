@@ -86,11 +86,13 @@ pnpm app
 
 The frontend sends a heartbeat every 3 seconds and a `pagehide` beacon when a tab closes. The server waits 3 seconds before shutting down so page refreshes (`F5`) keep it alive, drops unresponsive clients after 12 seconds, and exits after 30 seconds if no browser tab connects. Running `pnpm app` while port `3000` is already active opens the existing page and exits the duplicate process.
 
-## Windows one-click shortcut
+## Desktop shortcuts
 
-`launch.vbs` starts `node server.js --auto-exit --open` with no console window, and `assets/app.ico` holds the multi-size Windows icon (`16`, `24`, `32`, `48`, `64`, `128`, and `256` px).
+Both shortcuts launch `node server.js --auto-exit --open` without a console or Terminal window and use the matching app icon.
 
-To create a Desktop shortcut from PowerShell (replace `C:\path\to\file_compressor` with your clone location):
+### Windows
+
+`launch.vbs` starts the server hidden and `assets/app.ico` provides the multi-size icon (`16` to `256` px). Run this in PowerShell (replace `C:\path\to\file_compressor` with your clone location):
 
 ```powershell
 $appDir = "C:\path\to\file_compressor"
@@ -104,6 +106,18 @@ $s.IconLocation = "$appDir\assets\app.ico,0"
 $s.Description = 'Launch Local File Compressor in browser'
 $s.Save()
 ```
+
+### macOS
+
+Run the shortcut builder script from the repo root:
+
+```bash
+bash scripts/create-macos-shortcut.sh
+```
+
+This creates `~/Desktop/Local File Compressor.app` using macOS built-in tools (`osacompile`, `sips`, and `iconutil`), converts `assets/app-icon.png` into the bundle icon, and includes `/opt/homebrew/bin`, `/usr/local/bin`, Volta, fnm, and nvm in the launcher `PATH` so `node` and Ghostscript (`gs`) are found when started from Finder. Logs are written to `/tmp/local-file-compressor.log`.
+
+If the shortcut does not find Node.js, it displays a macOS alert. Re-run the script if you move the repository folder.
 
 ## API routes
 
@@ -124,6 +138,7 @@ $s.Save()
 ```text
 assets/
   app.ico            Windows shortcut icon (16px to 256px)
+  app-icon.png       macOS shortcut icon source (1024px)
 lib/
   compressor.js      Sharp, Ghostscript, and pdf-lib compression engines
 public/
@@ -134,6 +149,9 @@ public/
   favicon.ico        Multi-size browser favicon
   favicon-32x32.png  PNG favicon
   apple-touch-icon.png
+scripts/
+  create-macos-shortcut.sh
+                     Builds ~/Desktop/Local File Compressor.app on macOS
 launch.vbs           Hidden Windows launcher for auto-exit browser mode
 server.js            Express server, temp storage, API routes, auto-exit logic
 pnpm-workspace.yaml  Approves sharp install check script
