@@ -10,6 +10,13 @@
 
 All processing runs on `127.0.0.1`. Files never leave your computer, and temporary files in your OS temp directory are deleted when you remove an item, close the server, or leave a session idle for one hour.
 
+## Screenshots
+
+| Main interface | Before and after preview |
+| :---: | :---: |
+| <img src="assets/screenshots/main-ui.png" alt="Local File Compressor main interface compressing a 5.09 MB JPG to 1.75 MB" width="420" /> | <img src="assets/screenshots/before-after-preview.jpg" alt="Side-by-side before and after image comparison modal" width="420" /> |
+| <sub>Global and per-file sliders, active engine status, and real output size summary</sub> | <sub>Side-by-side quality comparison modal for JPG and PNG files</sub> |
+
 ## What it does
 
 - Accepts multiple PDF, JPG/JPEG, and PNG files up to 100 MB each through drag and drop or a file picker.
@@ -140,6 +147,7 @@ If the shortcut does not find Node.js, it displays a macOS alert. Re-run step 2 
 assets/
   app.ico            Windows shortcut icon (16px to 256px)
   app-icon.png       macOS shortcut icon source (1024px)
+  screenshots/       README UI screenshots
 lib/
   compressor.js      Sharp, Ghostscript, and pdf-lib compression engines
 public/
