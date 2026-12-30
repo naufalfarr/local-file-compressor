@@ -1,0 +1,31 @@
+{
+  "name": "local-file-compressor",
+  "version": "1.0.0",
+  "description": "Local web app for compressing PDF, JPG/JPEG, and PNG files with target percentage and estimated output size",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "node server.js --auto-exit --open"
+  },
+  "keywords": [
+    "pdf",
+    "jpg",
+    "jpeg",
+    "png",
+    "file-compressor",
+    "image-compression",
+    "pdf-compression",
+    "sharp",
+    "ghostscript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.33.5"
+  }
+}
