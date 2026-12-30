@@ -92,32 +92,33 @@ Both shortcuts launch `node server.js --auto-exit --open` without a console or T
 
 ### Windows
 
-`launch.vbs` starts the server hidden and `assets/app.ico` provides the multi-size icon (`16` to `256` px). Run this in PowerShell (replace `C:\path\to\file_compressor` with your clone location):
+1. Open PowerShell inside the `file_compressor` folder (you can click the folder address bar in File Explorer, type `powershell`, and press Enter).
+2. Run the shortcut builder script:
 
-```powershell
-$appDir = "C:\path\to\file_compressor"
-$lnkPath = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Local File Compressor.lnk'
-$ws = New-Object -ComObject WScript.Shell
-$s = $ws.CreateShortcut($lnkPath)
-$s.TargetPath = 'wscript.exe'
-$s.Arguments = "`"$appDir\launch.vbs`""
-$s.WorkingDirectory = $appDir
-$s.IconLocation = "$appDir\assets\app.ico,0"
-$s.Description = 'Launch Local File Compressor in browser'
-$s.Save()
-```
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\create-windows-shortcut.ps1
+   ```
+
+   This automatically detects the folder path, creates `Local File Compressor.lnk` on your Desktop pointing to `launch.vbs` (hidden, no console window), sets `assets\app.ico` as the icon, and refreshes the Windows icon cache.
+
+3. Double-click **Local File Compressor** on your Desktop. Your default browser opens to `http://localhost:3000`, and the Node.js server stops automatically about 3 seconds after you close the last tab.
+
+If the icon does not appear immediately, press `F5` on your Desktop. Re-run step 2 if you move the repository folder to a different location.
 
 ### macOS
 
-Run the shortcut builder script from the repo root:
+1. Open Terminal inside the `file_compressor` folder.
+2. Run the shortcut builder script:
 
-```bash
-bash scripts/create-macos-shortcut.sh
-```
+   ```bash
+   bash scripts/create-macos-shortcut.sh
+   ```
 
-This creates `~/Desktop/Local File Compressor.app` using macOS built-in tools (`osacompile`, `sips`, and `iconutil`), converts `assets/app-icon.png` into the bundle icon, and includes `/opt/homebrew/bin`, `/usr/local/bin`, Volta, fnm, and nvm in the launcher `PATH` so `node` and Ghostscript (`gs`) are found when started from Finder. Logs are written to `/tmp/local-file-compressor.log`.
+   This creates `~/Desktop/Local File Compressor.app` using macOS built-in tools (`osacompile`, `sips`, and `iconutil`), converts `assets/app-icon.png` into the bundle icon, and includes `/opt/homebrew/bin`, `/usr/local/bin`, Volta, fnm, and nvm in the launcher `PATH` so `node` and Ghostscript (`gs`) are found when started from Finder. Logs are written to `/tmp/local-file-compressor.log`.
 
-If the shortcut does not find Node.js, it displays a macOS alert. Re-run the script if you move the repository folder.
+3. Double-click **Local File Compressor** on your Desktop.
+
+If the shortcut does not find Node.js, it displays a macOS alert. Re-run step 2 if you move the repository folder.
 
 ## API routes
 
@@ -150,6 +151,8 @@ public/
   favicon-32x32.png  PNG favicon
   apple-touch-icon.png
 scripts/
+  create-windows-shortcut.ps1
+                     Creates Local File Compressor.lnk on the Windows Desktop
   create-macos-shortcut.sh
                      Builds ~/Desktop/Local File Compressor.app on macOS
 launch.vbs           Hidden Windows launcher for auto-exit browser mode
